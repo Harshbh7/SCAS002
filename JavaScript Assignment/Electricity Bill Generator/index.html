@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PowerBill - Electricity Bill Generator</title>
+  <meta name="description" content="Generate and calculate your electricity bill instantly based on connection type and tiered pricing schedules.">
+  
+  <!-- Owl Carousel CDNs -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       HEADER & NAVBAR
+       ========================================================================== -->
+  <header class="header">
+    <div class="container navbar">
+      <!-- Logo -->
+      <a href="#" class="logo" aria-label="PowerBill Home">
+        <!-- SVG Lightning Bolt Logo -->
+        <svg class="logo-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M11.5 22c-.28 0-.53-.11-.71-.29l-6.5-6.5a1.003 1.003 0 0 1-.29-.71v-6c0-.28.11-.53.29-.71l6.5-6.5c.18-.18.43-.29.71-.29h1c.28 0 .53.11.71.29l6.5 6.5c.18.18.29.43.29.71v6c0 .28-.11.53-.29.71l-6.5 6.5c-.18.18-.43.29-.71.29h-1z"/>
+        </svg>
+        <span>⚡ Power</span>Bill
+      </a>
+
+      <!-- Hamburger mobile checkbox toggle -->
+      <input type="checkbox" id="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle navigation menu">
+        <span></span>
+      </label>
+
+      <!-- Menu links -->
+      <nav class="nav-menu" aria-label="Main Navigation">
+        <a href="#" class="nav-link active">Home</a>
+        <a href="#calculator" class="nav-link">Calculator</a>
+        <a href="#tariff" class="nav-link">Tariff</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="nav-actions">
+        <button class="btn btn-outline" type="button">Login</button>
+        <button class="btn btn-primary" type="button">Register</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       HERO SECTION (Full-Width 100% Screen Width Owl Carousel)
+       ========================================================================== -->
+  <section class="hero-section">
+    <div class="owl-carousel owl-theme hero-carousel">
+      
+      <!-- Slide 1 -->
+      <div class="hero-slide" style="background-image: linear-gradient(rgba(15, 23, 42, 0.5), rgba(15, 23, 42, 0.75)), url('https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1200&q=80');">
+        <div class="container hero-slide-container">
+          <div class="hero-content">
+            <h1 class="hero-title">Electricity Bill <br><span>Calculator</span></h1>
+            <p class="hero-subtitle">Generate electricity bills within seconds using the latest tariff calculations, connection type premiums, and rebate credits.</p>
+            <div class="hero-cta">
+              <a href="#calculator" class="btn btn-primary">Generate Bill</a>
+              <a href="#tariff" class="btn btn-secondary">Learn More</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="hero-slide" style="background-image: linear-gradient(rgba(15, 23, 42, 0.5), rgba(15, 23, 42, 0.75)), url('https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80');">
+        <div class="container hero-slide-container">
+          <div class="hero-content">
+            <h1 class="hero-title">Eco-Friendly <br><span>Energy Tracking</span></h1>
+            <p class="hero-subtitle">Optimize your home energy consumption and reduce your monthly carbon footprint with smart utility metrics.</p>
+            <div class="hero-cta">
+              <a href="#calculator" class="btn btn-primary">Generate Bill</a>
+              <a href="#tariff" class="btn btn-secondary">Learn More</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="hero-slide" style="background-image: linear-gradient(rgba(15, 23, 42, 0.5), rgba(15, 23, 42, 0.75)), url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80');">
+        <div class="container hero-slide-container">
+          <div class="hero-content">
+            <h1 class="hero-title">Instant Digital <br><span>Invoices</span></h1>
+            <p class="hero-subtitle">Calculate your tier structures, connection fixed costs, and rebates in seconds with fully secure local calculations.</p>
+            <div class="hero-cta">
+              <a href="#calculator" class="btn btn-primary">Generate Bill</a>
+              <a href="#tariff" class="btn btn-secondary">Learn More</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       BILL CALCULATOR SECTION
+       ========================================================================== -->
+  <section class="section-padding calculator-section" id="calculator">
+    <div class="container calculator-grid">
+      <div class="card calculator-card">
+        <div class="section-header" style="margin-block-end: 2rem;">
+          <h2 class="section-title">Generate <span>Electricity Bill</span></h2>
+          <p class="section-subtitle">Enter customer information and consumed units below to calculate billing values.</p>
+        </div>
+
+        <!-- Billing Form -->
+        <form class="calculator-form" id="bill-form" novalidate>
+          <div class="form-grid">
+            <!-- Consumer Name -->
+            <div class="form-group">
+              <label for="consumer-name" class="form-label">Consumer Name *</label>
+              <input type="text" id="consumer-name" name="name" class="form-input" placeholder="e.g. Rajesh Kumar" required autocomplete="name">
+              <span class="error-msg" id="name-error">Consumer name is required.</span>
+            </div>
+
+            <!-- Consumer Number -->
+            <div class="form-group">
+              <label for="consumer-num" class="form-label">Consumer Number *</label>
+              <input type="text" id="consumer-num" name="consumer_number" class="form-input" placeholder="10-digit number" required>
+              <span class="error-msg" id="num-error">Valid 10-digit consumer number is required.</span>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label for="email" class="form-label">Email Address</label>
+              <input type="email" id="email" name="email" class="form-input" placeholder="e.g. rajesh@email.com" autocomplete="email">
+              <span class="error-msg" id="email-error">Please enter a valid email address.</span>
+            </div>
+
+            <!-- Phone -->
+            <div class="form-group">
+              <label for="phone" class="form-label">Phone Number</label>
+              <input type="tel" id="phone" name="phone" class="form-input" placeholder="10-digit number" inputmode="tel" autocomplete="tel">
+              <span class="error-msg" id="phone-error">Please enter a valid 10-digit mobile number.</span>
+            </div>
+
+            <!-- Connection Type Select -->
+            <div class="form-group">
+              <label for="connection-type" class="form-label">Connection Type *</label>
+              <select id="connection-type" name="connection" class="form-input">
+                <option value="domestic">Domestic Connection</option>
+                <option value="commercial">Commercial Connection</option>
+              </select>
+            </div>
+
+            <!-- Units Consumed -->
+            <div class="form-group">
+              <label for="units" class="form-label">Units Consumed (kWh) *</label>
+              <input type="number" id="units" name="units" class="form-input" placeholder="e.g. 250" min="0" required>
+              <span class="error-msg" id="units-error">Units must be a positive numeric value.</span>
+            </div>
+
+            <!-- GST Toggle Switch -->
+            <div class="form-group full-width">
+              <div class="toggle-wrapper">
+                <input type="checkbox" id="include-gst" checked>
+                <label for="include-gst" class="switch-label">Include GST (18%) in Final calculation</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="form-actions">
+            <button class="btn btn-secondary" id="btn-reset" type="button">Reset Form</button>
+            <button class="btn btn-primary" id="btn-submit" type="submit">Generate Bill</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       RESULT & INVOICE PREVIEW SECTION
+       ========================================================================== -->
+  <section class="section-padding result-section" id="results">
+    <div class="container">
+      <article class="invoice-card" id="print-area">
+        <!-- Invoice Logo Header -->
+        <div class="invoice-header">
+          <div class="invoice-brand">
+            <div class="invoice-title">
+              <span>Power</span>Bill
+            </div>
+            <span class="invoice-tag">Official Electricity Invoice Receipt</span>
+          </div>
+          <div class="invoice-meta">
+            <span class="invoice-num" id="receipt-no">INV-985472851</span>
+            <span class="invoice-date" id="receipt-date">July 07, 2026</span>
+          </div>
+        </div>
+
+        <!-- Customer Summary details -->
+        <div class="invoice-details">
+          <div class="detail-item">
+            <span class="detail-label">Consumer Name</span>
+            <span class="detail-value" id="val-name">Rajesh Kumar</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Consumer Number</span>
+            <span class="detail-value" id="val-num">CON-85741029</span>
+          </div>
+          <div class="detail-item" style="margin-block-start: 10px;">
+            <span class="detail-label">Connection Type</span>
+            <span class="detail-value" id="val-type" style="text-transform: capitalize;">Domestic</span>
+          </div>
+          <div class="detail-item" style="margin-block-start: 10px;">
+            <span class="detail-label">Units Consumed</span>
+            <span class="detail-value" id="val-units">250 kWh</span>
+          </div>
+        </div>
+
+        <!-- Tariff Table calculation items -->
+        <div class="invoice-table">
+          <div class="table-header">
+            <span>Description</span>
+            <span>Amount</span>
+          </div>
+          
+          <!-- Detailed breakdown lines -->
+          <div class="table-row">
+            <span id="label-tier1">First 100 units @ ₹5.00/unit</span>
+            <span id="val-tier1">₹500.00</span>
+          </div>
+          <div class="table-row" id="row-tier2">
+            <span id="label-tier2">Next 200 units @ ₹7.00/unit</span>
+            <span id="val-tier2">₹1050.00</span>
+          </div>
+          <div class="table-row" id="row-tier3">
+            <span id="label-tier3">Remaining units @ ₹10.00/unit</span>
+            <span id="val-tier3">₹0.00</span>
+          </div>
+          <div class="table-row">
+            <span id="label-fixed">Connection fixed service charge</span>
+            <span id="val-fixed">₹50.00</span>
+          </div>
+
+          <!-- Deductions and taxes -->
+          <div class="table-row rebate-row" id="row-rebate" style="display: none;">
+            <span>Rebate Credit (5% discount on base > ₹5000)</span>
+            <span id="val-rebate">-₹0.00</span>
+          </div>
+          <div class="table-row" id="row-gst">
+            <span>Goods & Services Tax (18% GST)</span>
+            <span id="val-gst">₹279.00</span>
+          </div>
+
+          <!-- Total Due -->
+          <div class="table-row total-row">
+            <span>Total Payable Amount</span>
+            <span id="val-total">₹1,879.00</span>
+          </div>
+        </div>
+
+        <!-- Payment Details bottom row -->
+        <div class="invoice-details" style="background:none; border:none; border-top:1px dashed var(--border-color); border-radius:0; padding-inline:0;">
+          <div class="detail-item">
+            <span class="detail-label">Payment Due Date</span>
+            <span class="detail-value" id="val-due" style="color:var(--danger)">July 22, 2026</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Payment Status</span>
+            <span class="detail-value" style="color:var(--danger)">🔴 Pending Payment</span>
+          </div>
+          <div class="detail-item" style="margin-block-start: 10px;">
+            <span class="detail-label">Bill Category</span>
+            <span id="val-badge-container">
+              <span class="status-badge status-medium">Medium Bill</span>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Action Strip -->
+      <div class="invoice-actions" style="margin-block-start: 2rem;">
+        <button class="btn btn-secondary" id="btn-clear-result" type="button">Calculate Another</button>
+        <button class="btn btn-primary" id="btn-print" type="button">Print Bill Receipt</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       TARIFF STRUCTURES SECTION
+       ========================================================================== -->
+  <section class="section-padding" id="tariff">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Current <span>Tariff Rates</span></h2>
+        <p class="section-subtitle">Read how electricity rates are itemized based on unit consumption volumes.</p>
+      </div>
+
+      <!-- Owl Carousel structure -->
+      <div class="owl-carousel owl-theme tariff-carousel">
+        <!-- Tier 1 -->
+        <div class="tariff-card card">
+          <div class="tariff-icon-wrapper">
+            <!-- Leaf SVG -->
+            <svg class="tariff-icon" viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 6.5 20c3.83.6 10-1.5 12-10.5.5-2.25.5-4.5-1.5-1.5z"/></svg>
+          </div>
+          <span class="tariff-range">First 100 Units</span>
+          <span class="tariff-price">₹5<span>/unit</span></span>
+          <p class="tariff-desc">Low consumption lifeline tier. Ideal for optimized domestic households.</p>
+        </div>
+
+        <!-- Tier 2 -->
+        <div class="tariff-card card">
+          <div class="tariff-icon-wrapper">
+            <!-- Bolt SVG -->
+            <svg class="tariff-icon" viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>
+          </div>
+          <span class="tariff-range">101 to 300 Units</span>
+          <span class="tariff-price">₹7<span>/unit</span></span>
+          <p class="tariff-desc">Standard consumption tier. Applies to medium capacity usage patterns.</p>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="tariff-card card">
+          <div class="tariff-icon-wrapper">
+            <!-- Fire SVG -->
+            <svg class="tariff-icon" viewBox="0 0 24 24"><path d="M12 23c-5.52 0-10-4.48-10-10C2 6.5 7.5 2 7.5 2c.28-.22.69-.17.92.11.23.28.18.7-.1 1.05-.2.25-.43.51-.66.79-1.92 2.37-3.66 4.96-3.66 8.05 0 4.41 3.59 8 8 8s8-3.59 8-8c0-2.07-1.12-4.04-2.83-5.38-.25-.2-.3-.55-.11-.8.2-.25.55-.3.8-.11C20.3 8.35 22 10.56 22 13c0 5.52-4.48 10-10 10z"/></svg>
+          </div>
+          <span class="tariff-range">Exceeding 300 Units</span>
+          <span class="tariff-price">₹10<span>/unit</span></span>
+          <p class="tariff-desc">High volume premium tier. Triggered during excess electricity demands.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       WHY CHOOSE US & BENEFITS
+       ========================================================================== -->
+  <section class="section-padding" id="about">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Why <span>Choose Us</span></h2>
+        <p class="section-subtitle">Calculate electricity usage parameters with confidence using our service.</p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Benefit 1 -->
+        <div class="feature-card card">
+          <div class="feature-icon-wrapper">
+            <svg class="feature-icon" viewBox="0 0 24 24"><path d="M22 5.18L10.59 16.6l-4.24-4.24-1.41 1.41 5.66 5.66 12.83-12.83z"/></svg>
+          </div>
+          <h3 class="feature-title">Instant Calculation</h3>
+          <p class="feature-desc">No wait time. Get detailed tier summaries and final totals instantly upon submitting units.</p>
+        </div>
+
+        <!-- Benefit 2 -->
+        <div class="feature-card card">
+          <div class="feature-icon-wrapper">
+            <svg class="feature-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          </div>
+          <h3 class="feature-title">Accurate Billing</h3>
+          <p class="feature-desc">Our billing algorithms align precisely with official power board guidelines and rates.</p>
+        </div>
+
+        <!-- Benefit 3 -->
+        <div class="feature-card card">
+          <div class="feature-icon-wrapper">
+            <svg class="feature-icon" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+          </div>
+          <h3 class="feature-title">Secure Data</h3>
+          <p class="feature-desc">Inputs are processed strictly on-device using client-side JavaScript. No data is stored.</p>
+        </div>
+
+        <!-- Benefit 4 -->
+        <div class="feature-card card">
+          <div class="feature-icon-wrapper">
+            <svg class="feature-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+          </div>
+          <h3 class="feature-title">Modern UI</h3>
+          <p class="feature-desc">Crafted with high contrast variables, minimal textures, and elegant visual responsiveness.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       STATISTICS & METRICS
+       ========================================================================== -->
+  <section class="section-padding stats-section">
+    <div class="container stats-grid" id="stats-container">
+      <!-- Stat 1 -->
+      <div class="stat-item">
+        <span class="stat-counter" data-target="10000">0</span>
+        <span class="stat-title">Bills Generated Instantly</span>
+      </div>
+      <!-- Stat 2 -->
+      <div class="stat-item">
+        <span class="stat-counter" data-target="5000">0</span>
+        <span class="stat-title">Happy Domestic & Commercial Users</span>
+      </div>
+      <!-- Stat 3 -->
+      <div class="stat-item">
+        <span class="stat-counter" data-target="99">0</span>
+        <span class="stat-title">Tariff Calculation Accuracy (%)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FAQ SECTION (Accordions)
+       ========================================================================== -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+        <p class="section-subtitle">Got questions? Find clarifications on how bills are calculated below.</p>
+      </div>
+
+      <div class="faq-container">
+        <!-- FAQ 1 -->
+        <div class="faq-item">
+          <button class="faq-question-btn" type="button" aria-expanded="false">
+            <span>What is rebate?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>A rebate is a billing discount applied to encourage prompt payments or reward energy efficiency. In our billing portal, if your calculated base charges (before taxes) exceed ₹5,000.00, a 5% rebate discount is automatically credited to lower your bill amount.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item">
+          <button class="faq-question-btn" type="button" aria-expanded="false">
+            <span>How is the bill calculated?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Calculations use tiered rates: the first 100 units cost ₹5/unit, units 101 to 300 cost ₹7/unit, and units above 300 cost ₹10/unit. Commercial connections carry a 1.25x premium on unit rates plus a ₹150 fixed fee (compared to ₹50 for domestic connections). GST (18%) is applied on the post-rebate subtotal.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item">
+          <button class="faq-question-btn" type="button" aria-expanded="false">
+            <span>Can I print or save this bill?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Yes, absolutely. By clicking the "Print Bill Receipt" action button, the browser's native print layout is activated. We have configured specific print rules that strip away buttons and menus, formatting only the clean invoice receipt directly to PDF or paper prints.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item">
+          <button class="faq-question-btn" type="button" aria-expanded="false">
+            <span>What is the GST percentage?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>A standard Goods and Services Tax (GST) rate of 18% is applied globally to energy service provisions. You can toggle this tax calculation on or off in the calculator form using the "Include GST" switch checkbox.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       CONTACT SECTION
+       ========================================================================== -->
+  <section class="section-padding contact-section" id="contact">
+    <div class="container contact-grid">
+      <div class="card contact-card">
+        <div class="section-header" style="margin-block-end: 2rem;">
+          <h2 class="section-title">Contact <span>Support</span></h2>
+          <p class="section-subtitle">Need assistance with billing disputes or meter reporting? Drop us a query.</p>
+        </div>
+
+        <form class="contact-form" action="#" method="POST" autocomplete="on">
+          <div class="form-group">
+            <label for="contact-name" class="form-label">Full Name</label>
+            <input type="text" id="contact-name" name="name" class="form-input" placeholder="Rajesh Kumar" required autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="contact-email" class="form-label">Email Address</label>
+            <input type="email" id="contact-email" name="email" class="form-input" placeholder="rajesh@email.com" required autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="contact-message" class="form-label">Message</label>
+            <textarea id="contact-message" name="message" class="form-input contact-textarea" placeholder="Describe your query here..." required></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Submit Support Ticket</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1 -->
+        <div class="footer-column footer-brand">
+          <h2 class="footer-logo"><span>⚡ Power</span>Bill</h2>
+          <p class="footer-desc">Instant online electricity bill calculation portals helping domestic and commercial consumers track energy billing charges accurately.</p>
+          <div class="social-links">
+            <a href="#" class="social-btn" aria-label="Facebook">
+              <svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2m13 2h-2.5A3.5 3.5 0 0 0 12 8.5V11h-2v3h2v7h3v-7h3v-3h-3V9a1 1 0 0 1 1-1h2V5z"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Twitter">
+              <svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2m12.42 5.07c-.42.2-.86.32-1.32.38.48-.28.84-.73 1.01-1.27-.45.27-.95.46-1.48.57-.42-.45-1.03-.73-1.7-.73-1.29 0-2.33 1.04-2.33 2.33 0 .18.02.36.06.53-1.94-.1-3.66-1.03-4.81-2.44-.2.35-.32.76-.32 1.18 0 .81.41 1.52 1.04 1.94-.38-.01-.74-.12-1.05-.29v.03c0 1.13.8 2.07 1.87 2.29-.2.05-.4.08-.62.08-.15 0-.3-.01-.45-.04.3.93 1.16 1.6 2.18 1.62-.8.62-1.8 1-2.88 1-.19 0-.37-.01-.56-.03 1.04.67 2.28 1.06 3.61 1.06 4.33 0 6.7-3.59 6.7-6.7 0-.1 0-.2 0-.3.46-.33.86-.74 1.18-1.21z"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.22.41a4.87 4.87 0 0 1 1.8 1.18 4.87 4.87 0 0 1 1.18 1.8c.17.43.36 1.05.41 2.22.06 1.27.07 1.64.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.22a4.87 4.87 0 0 1-1.18 1.8 4.87 4.87 0 0 1-1.18 1.18c-.43.17-1.05.36-2.22.41-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.22-.41a4.87 4.87 0 0 1-1.8-1.18 4.87 4.87 0 0 1-1.18-1.8c-.17-.43-.36-1.05-.41-2.22-.06-1.27-.07-1.64-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.22a4.87 4.87 0 0 1 1.18-1.8 4.87 4.87 0 0 1 1.8-1.18c.43-.17 1.05-.36 2.22-.41 1.27-.06 1.64-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07c-1.28.06-2.16.26-2.92.56a7.03 7.03 0 0 0 1.66 2.54 7.03 7.03 0 0 0 2.54 1.66c.76.3 1.64.5 2.92.56 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c1.28-.06 2.16-.26 2.92-.56a7.03 7.03 0 0 0 2.54-1.66 7.03 7.03 0 0 0 1.66-2.54c.3-.76.5-1.64.5-2.92.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.26-2.16-.56-2.92a7.03 7.03 0 0 0-1.66-2.54 7.03 7.03 0 0 0-2.54-1.66c-.76-.3-1.64-.5-2.92-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2 -->
+        <div class="footer-column">
+          <h3 class="footer-title">Company</h3>
+          <nav class="footer-links" aria-label="Company links">
+            <a href="#about" class="footer-link">About Us</a>
+            <a href="#" class="footer-link">Careers</a>
+            <a href="#" class="footer-link">Press Release</a>
+            <a href="#" class="footer-link">Service Tiers</a>
+          </nav>
+        </div>
+
+        <!-- Col 3 -->
+        <div class="footer-column">
+          <h3 class="footer-title">Quick Links</h3>
+          <nav class="footer-links" aria-label="Quick links">
+            <a href="#calculator" class="footer-link">Bill Calculator</a>
+            <a href="#tariff" class="footer-link">Rates & Tariff</a>
+            <a href="#about" class="footer-link">Features</a>
+            <a href="#contact" class="footer-link">Get Support</a>
+          </nav>
+        </div>
+
+        <!-- Col 4 -->
+        <div class="footer-column">
+          <h3 class="footer-title">Support</h3>
+          <nav class="footer-links" aria-label="Support links">
+            <a href="#" class="footer-link">Billing FAQs</a>
+            <a href="#" class="footer-link">Report An Issue</a>
+            <a href="#" class="footer-link">Safety Guidelines</a>
+            <a href="#" class="footer-link">Privacy Policy</a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Copyright Bottom -->
+      <div class="footer-bottom">
+        <span>&copy; 2026 PowerBill. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="#" class="footer-bottom-link">Privacy Policy</a>
+          <a href="#" class="footer-bottom-link">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Loading Animation Overlay -->
+  <div class="loading-overlay" id="loading-spinner">
+    <div class="spinner"></div>
+    <p style="font-weight: 600;">Calculating billing units...</p>
+  </div>
+
+  <!-- jQuery & Owl Carousel CDN Scripts -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+  
+  <script src="script.js"></script>
+</body>
+</html>

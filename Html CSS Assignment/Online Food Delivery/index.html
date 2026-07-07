@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodExpress - Premium Online Food Delivery</title>
+  <meta name="description" content="Order your favorite meals from the best restaurants in your city. Quick 30 minutes delivery with FoodExpress.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== -->
+  <header class="header">
+    <div class="container navbar">
+      <!-- Logo -->
+      <a href="#" class="logo" aria-label="FoodExpress Home">
+        <!-- SVG Spinning Brand Icon -->
+        <svg class="logo-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+        </svg>
+        <span>Food</span>Express
+      </a>
+
+      <!-- Pure CSS mobile menu toggle hack -->
+      <input type="checkbox" id="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle navigation menu">
+        <span></span>
+      </label>
+
+      <!-- Navigation links -->
+      <nav class="nav-menu" aria-label="Primary Navigation">
+        <a href="#" class="nav-link active">Home</a>
+        <a href="#restaurants" class="nav-link">Restaurants</a>
+        <a href="#categories" class="nav-link">Categories</a>
+        <a href="#offers" class="nav-link">Offers</a>
+        <a href="#why-choose-us" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Header actions -->
+      <div class="nav-actions">
+        <button class="btn btn-outline" type="button">Login</button>
+        <button class="btn btn-primary" type="button">Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       HERO SECTION
+       ========================================================================== -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <!-- Left content -->
+      <div class="hero-content">
+        <h1 class="hero-title">Delicious Food <br>Delivered To <span>Your Doorstep</span></h1>
+        <p class="hero-subtitle">Order your favorite meals from the best restaurants in your city. Fresh, hot, and delivered in under 30 minutes.</p>
+        
+        <!-- Search Form -->
+        <form class="search-container" action="#" method="GET" aria-label="Food search form">
+          <div class="location-wrapper">
+            <!-- Map Pin SVG Icon -->
+            <svg class="location-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+            <label for="location-select" class="visually-hidden">Location</label>
+            <select id="location-select" name="location" class="location-select">
+              <option value="new-york">New York, USA</option>
+              <option value="london">London, UK</option>
+              <option value="mumbai">Mumbai, India</option>
+              <option value="sydney">Sydney, Australia</option>
+            </select>
+          </div>
+          
+          <div class="search-wrapper">
+            <!-- Search Glass SVG Icon -->
+            <svg class="search-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+            </svg>
+            <label for="search-query" class="visually-hidden">Search for food or restaurants</label>
+            <input type="text" id="search-query" name="query" placeholder="Search for burgers, pizza, pasta..." class="search-input" required>
+          </div>
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+
+        <!-- Stats -->
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number">50K+</span>
+            <span class="stat-label">Customers</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">1000+</span>
+            <span class="stat-label">Restaurants</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">30 Min</span>
+            <span class="stat-label">Delivery Time</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right graphics -->
+      <div class="hero-visual">
+        <div class="background-shapes">
+          <div class="gradient-circle"></div>
+          <div class="blur-shape blur-shape-1"></div>
+          <div class="blur-shape blur-shape-2"></div>
+        </div>
+        
+        <div class="hero-img-wrapper">
+          <img class="hero-img" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="Delicious salad dish in plate" width="380" height="380">
+          
+          <!-- Floating cards -->
+          <div class="floating-card floating-rating">
+            <!-- Star Icon -->
+            <svg viewBox="0 0 24 24" fill="#ffb800" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+            </svg>
+            <div class="floating-text">
+              <span class="floating-title">Review</span>
+              <span class="floating-value">⭐ 4.9 Rating</span>
+            </div>
+          </div>
+
+          <div class="floating-delivery">
+            <!-- Clock Icon -->
+            <svg viewBox="0 0 24 24" fill="#ff6b35" xmlns="http://www.w3.org/2000/svg">
+              <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.3L11 12.75V7h1.5v4.9l3.7 2.2-.7 1.2z"/>
+            </svg>
+            <div class="floating-text">
+              <span class="floating-title">Speed</span>
+              <span class="floating-value">30 Min Delivery</span>
+            </div>
+          </div>
+
+          <div class="floating-free">
+            <!-- Delivery Truck Icon -->
+            <svg viewBox="0 0 24 24" fill="#2ec4b6" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm12 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+            </svg>
+            <div class="floating-text">
+              <span class="floating-title">Offers</span>
+              <span class="floating-value">Free Delivery</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FOOD CATEGORIES
+       ========================================================================== -->
+  <section class="section-padding" id="categories">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Popular <span>Categories</span></h2>
+        <p class="section-subtitle">Explore our wide range of categories made with fresh ingredients.</p>
+      </div>
+
+      <div class="categories-grid">
+        <!-- Card 1 -->
+        <a href="#restaurants" class="category-card">
+          <div class="category-img-wrapper">
+            <img class="category-img" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=250&q=80" alt="Fresh Pizza" width="90" height="90">
+          </div>
+          <span class="category-name">Pizza</span>
+          <p class="category-desc">Cheesy and hot pizzas</p>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="#restaurants" class="category-card">
+          <div class="category-img-wrapper">
+            <img class="category-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=250&q=80" alt="Juicy Burger" width="90" height="90">
+          </div>
+          <span class="category-name">Burger</span>
+          <p class="category-desc">Juicy gourmet burgers</p>
+        </a>
+
+        <!-- Card 3 -->
+        <a href="#restaurants" class="category-card">
+          <div class="category-img-wrapper">
+            <img class="category-img" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=250&q=80" alt="Aromatic Biryani" width="90" height="90">
+          </div>
+          <span class="category-name">Biryani</span>
+          <p class="category-desc">Rich spiced rice dishes</p>
+        </a>
+
+        <!-- Card 4 -->
+        <a href="#restaurants" class="category-card">
+          <div class="category-img-wrapper">
+            <img class="category-img" src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=250&q=80" alt="Chinese Noodles" width="90" height="90">
+          </div>
+          <span class="category-name">Chinese</span>
+          <p class="category-desc">Sizzling Asian noodles</p>
+        </a>
+
+        <!-- Card 5 -->
+        <a href="#restaurants" class="category-card">
+          <div class="category-img-wrapper">
+            <img class="category-img" src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=250&q=80" alt="Sweet Donuts Dessert" width="90" height="90">
+          </div>
+          <span class="category-name">Desserts</span>
+          <p class="category-desc">Sweet and delicious treats</p>
+        </a>
+
+        <!-- Card 6 -->
+        <a href="#restaurants" class="category-card">
+          <div class="category-img-wrapper">
+            <img class="category-img" src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=250&q=80" alt="Crispy South Indian Dosa" width="90" height="90">
+          </div>
+          <span class="category-name">South Indian</span>
+          <p class="category-desc">Crispy dosas & fluffy idlis</p>
+        </a>
+
+        <!-- Card 7 -->
+        <a href="#restaurants" class="category-card">
+          <div class="category-img-wrapper">
+            <img class="category-img" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=250&q=80" alt="Healthy Organic Salad" width="90" height="90">
+          </div>
+          <span class="category-name">Healthy</span>
+          <p class="category-desc">Fresh salads & diet food</p>
+        </a>
+
+        <!-- Card 8 -->
+        <a href="#restaurants" class="category-card">
+          <div class="category-img-wrapper">
+            <img class="category-img" src="https://images.unsplash.com/photo-1497534446932-c925b458314e?auto=format&fit=crop&w=250&q=80" alt="Refreshing Drinks" width="90" height="90">
+          </div>
+          <span class="category-name">Drinks</span>
+          <p class="category-desc">Cool juices & mocktails</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FEATURED RESTAURANTS
+       ========================================================================== -->
+  <section class="section-padding" id="restaurants">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Top <span>Restaurants</span> Near You</h2>
+        <p class="section-subtitle">Choose from the finest quality restaurants preparing fresh food hourly.</p>
+      </div>
+
+      <div class="restaurants-grid">
+        <!-- Restaurant 1 -->
+        <article class="restaurant-card">
+          <div class="restaurant-img-wrapper">
+            <img class="restaurant-img" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=80" alt="Pizza Express Exterior" width="280" height="180">
+            <span class="discount-tag">50% OFF up to $10</span>
+            <!-- Pure CSS wishlist check hack -->
+            <input type="checkbox" id="wishlist-1" class="wishlist-toggle">
+            <label for="wishlist-1" class="wishlist-btn" aria-label="Add to wishlist">
+              <svg class="wishlist-icon" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </label>
+          </div>
+          <div class="restaurant-info">
+            <h3 class="restaurant-name">Pizza Express</h3>
+            <span class="cuisine-type">Pizzas, Italian, Beverages</span>
+            <div class="restaurant-meta">
+              <div class="meta-item meta-rating">
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <span>4.5</span>
+              </div>
+              <div class="meta-item meta-time">
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.3L11 12.75V7h1.5v4.9l3.7 2.2-.7 1.2z"/></svg>
+                <span>25 mins</span>
+              </div>
+              <div class="meta-item meta-price">$20 for two</div>
+            </div>
+            <button class="btn btn-primary order-btn" type="button">Order Now</button>
+          </div>
+        </article>
+
+        <!-- Restaurant 2 -->
+        <article class="restaurant-card">
+          <div class="restaurant-img-wrapper">
+            <img class="restaurant-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80" alt="Burger House Gourmet Burgers" width="280" height="180">
+            <span class="discount-tag">30% OFF</span>
+            <input type="checkbox" id="wishlist-2" class="wishlist-toggle">
+            <label for="wishlist-2" class="wishlist-btn" aria-label="Add to wishlist">
+              <svg class="wishlist-icon" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </label>
+          </div>
+          <div class="restaurant-info">
+            <h3 class="restaurant-name">Burger House</h3>
+            <span class="cuisine-type">Burgers, Fast Food, Wings</span>
+            <div class="restaurant-meta">
+              <div class="meta-item meta-rating">
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <span>4.7</span>
+              </div>
+              <div class="meta-item meta-time">
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.3L11 12.75V7h1.5v4.9l3.7 2.2-.7 1.2z"/></svg>
+                <span>20 mins</span>
+              </div>
+              <div class="meta-item meta-price">$15 for two</div>
+            </div>
+            <button class="btn btn-primary order-btn" type="button">Order Now</button>
+          </div>
+        </article>
+
+        <!-- Restaurant 3 -->
+        <article class="restaurant-card">
+          <div class="restaurant-img-wrapper">
+            <img class="restaurant-img" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=500&q=80" alt="Royal Biryani Plate" width="280" height="180">
+            <span class="discount-tag">FREE Delivery</span>
+            <input type="checkbox" id="wishlist-3" class="wishlist-toggle">
+            <label for="wishlist-3" class="wishlist-btn" aria-label="Add to wishlist">
+              <svg class="wishlist-icon" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </label>
+          </div>
+          <div class="restaurant-info">
+            <h3 class="restaurant-name">Royal Biryani</h3>
+            <span class="cuisine-type">Biryani, Mughlai, Indian</span>
+            <div class="restaurant-meta">
+              <div class="meta-item meta-rating">
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <span>4.8</span>
+              </div>
+              <div class="meta-item meta-time">
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.3L11 12.75V7h1.5v4.9l3.7 2.2-.7 1.2z"/></svg>
+                <span>30 mins</span>
+              </div>
+              <div class="meta-item meta-price">$25 for two</div>
+            </div>
+            <button class="btn btn-primary order-btn" type="button">Order Now</button>
+          </div>
+        </article>
+
+        <!-- Restaurant 4 -->
+        <article class="restaurant-card">
+          <div class="restaurant-img-wrapper">
+            <img class="restaurant-img" src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=500&q=80" alt="Wok & Noodles Wok Dish" width="280" height="180">
+            <span class="discount-tag">Buy 1 Get 1 Free</span>
+            <input type="checkbox" id="wishlist-4" class="wishlist-toggle">
+            <label for="wishlist-4" class="wishlist-btn" aria-label="Add to wishlist">
+              <svg class="wishlist-icon" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </label>
+          </div>
+          <div class="restaurant-info">
+            <h3 class="restaurant-name">Wok & Noodles</h3>
+            <span class="cuisine-type">Chinese, Asian, Stir-fry</span>
+            <div class="restaurant-meta">
+              <div class="meta-item meta-rating">
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <span>4.4</span>
+              </div>
+              <div class="meta-item meta-time">
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.3L11 12.75V7h1.5v4.9l3.7 2.2-.7 1.2z"/></svg>
+                <span>25 mins</span>
+              </div>
+              <div class="meta-item meta-price">$18 for two</div>
+            </div>
+            <button class="btn btn-primary order-btn" type="button">Order Now</button>
+          </div>
+        </article>
+
+        <!-- Restaurant 5 -->
+        <article class="restaurant-card">
+          <div class="restaurant-img-wrapper">
+            <img class="restaurant-img" src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=500&q=80" alt="Sweet Treats Cake Showcase" width="280" height="180">
+            <span class="discount-tag">20% OFF</span>
+            <input type="checkbox" id="wishlist-5" class="wishlist-toggle">
+            <label for="wishlist-5" class="wishlist-btn" aria-label="Add to wishlist">
+              <svg class="wishlist-icon" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </label>
+          </div>
+          <div class="restaurant-info">
+            <h3 class="restaurant-name">Sweet Treats Bakery</h3>
+            <span class="cuisine-type">Desserts, Cakes, Bakeries</span>
+            <div class="restaurant-meta">
+              <div class="meta-item meta-rating">
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <span>4.6</span>
+              </div>
+              <div class="meta-item meta-time">
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.3L11 12.75V7h1.5v4.9l3.7 2.2-.7 1.2z"/></svg>
+                <span>15 mins</span>
+              </div>
+              <div class="meta-item meta-price">$12 for two</div>
+            </div>
+            <button class="btn btn-primary order-btn" type="button">Order Now</button>
+          </div>
+        </article>
+
+        <!-- Restaurant 6 -->
+        <article class="restaurant-card">
+          <div class="restaurant-img-wrapper">
+            <img class="restaurant-img" src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=500&q=80" alt="South Express Meals" width="280" height="180">
+            <span class="discount-tag">30% OFF</span>
+            <input type="checkbox" id="wishlist-6" class="wishlist-toggle">
+            <label for="wishlist-6" class="wishlist-btn" aria-label="Add to wishlist">
+              <svg class="wishlist-icon" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </label>
+          </div>
+          <div class="restaurant-info">
+            <h3 class="restaurant-name">South Express</h3>
+            <span class="cuisine-type">South Indian, Vegetarian</span>
+            <div class="restaurant-meta">
+              <div class="meta-item meta-rating">
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <span>4.5</span>
+              </div>
+              <div class="meta-item meta-time">
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.3L11 12.75V7h1.5v4.9l3.7 2.2-.7 1.2z"/></svg>
+                <span>20 mins</span>
+              </div>
+              <div class="meta-item meta-price">$10 for two</div>
+            </div>
+            <button class="btn btn-primary order-btn" type="button">Order Now</button>
+          </div>
+        </article>
+
+        <!-- Restaurant 7 -->
+        <article class="restaurant-card">
+          <div class="restaurant-img-wrapper">
+            <img class="restaurant-img" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=80" alt="The Salad Bar Counter" width="280" height="180">
+            <span class="discount-tag">10% OFF</span>
+            <input type="checkbox" id="wishlist-7" class="wishlist-toggle">
+            <label for="wishlist-7" class="wishlist-btn" aria-label="Add to wishlist">
+              <svg class="wishlist-icon" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </label>
+          </div>
+          <div class="restaurant-info">
+            <h3 class="restaurant-name">The Salad Bar</h3>
+            <span class="cuisine-type">Salads, Healthy, Juice</span>
+            <div class="restaurant-meta">
+              <div class="meta-item meta-rating">
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <span>4.6</span>
+              </div>
+              <div class="meta-item meta-time">
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.3L11 12.75V7h1.5v4.9l3.7 2.2-.7 1.2z"/></svg>
+                <span>15 mins</span>
+              </div>
+              <div class="meta-item meta-price">$16 for two</div>
+            </div>
+            <button class="btn btn-primary order-btn" type="button">Order Now</button>
+          </div>
+        </article>
+
+        <!-- Restaurant 8 -->
+        <article class="restaurant-card">
+          <div class="restaurant-img-wrapper">
+            <img class="restaurant-img" src="https://images.unsplash.com/photo-1497534446932-c925b458314e?auto=format&fit=crop&w=500&q=80" alt="Shake & Juice Beverages" width="280" height="180">
+            <span class="discount-tag">FREE Delivery</span>
+            <input type="checkbox" id="wishlist-8" class="wishlist-toggle">
+            <label for="wishlist-8" class="wishlist-btn" aria-label="Add to wishlist">
+              <svg class="wishlist-icon" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </label>
+          </div>
+          <div class="restaurant-info">
+            <h3 class="restaurant-name">Shake & Juice Co.</h3>
+            <span class="cuisine-type">Beverages, Shakes, Desserts</span>
+            <div class="restaurant-meta">
+              <div class="meta-item meta-rating">
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <span>4.3</span>
+              </div>
+              <div class="meta-item meta-time">
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.3L11 12.75V7h1.5v4.9l3.7 2.2-.7 1.2z"/></svg>
+                <span>15 mins</span>
+              </div>
+              <div class="meta-item meta-price">$12 for two</div>
+            </div>
+            <button class="btn btn-primary order-btn" type="button">Order Now</button>
+          </div>
+        </article>
+
+        <!-- Restaurant 9 -->
+        <article class="restaurant-card">
+          <div class="restaurant-img-wrapper">
+            <img class="restaurant-img" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80" alt="Pasta Bella Dish" width="280" height="180">
+            <span class="discount-tag">50% OFF</span>
+            <input type="checkbox" id="wishlist-9" class="wishlist-toggle">
+            <label for="wishlist-9" class="wishlist-btn" aria-label="Add to wishlist">
+              <svg class="wishlist-icon" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </label>
+          </div>
+          <div class="restaurant-info">
+            <h3 class="restaurant-name">Pasta Bella</h3>
+            <span class="cuisine-type">Pasta, Italian, Salads</span>
+            <div class="restaurant-meta">
+              <div class="meta-item meta-rating">
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <span>4.6</span>
+              </div>
+              <div class="meta-item meta-time">
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.3L11 12.75V7h1.5v4.9l3.7 2.2-.7 1.2z"/></svg>
+                <span>25 mins</span>
+              </div>
+              <div class="meta-item meta-price">$22 for two</div>
+            </div>
+            <button class="btn btn-primary order-btn" type="button">Order Now</button>
+          </div>
+        </article>
+
+        <!-- Restaurant 10 -->
+        <article class="restaurant-card">
+          <div class="restaurant-img-wrapper">
+            <img class="restaurant-img" src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=500&q=80" alt="Sushi Master Sushi Roll Display" width="280" height="180">
+            <span class="discount-tag">15% OFF</span>
+            <input type="checkbox" id="wishlist-10" class="wishlist-toggle">
+            <label for="wishlist-10" class="wishlist-btn" aria-label="Add to wishlist">
+              <svg class="wishlist-icon" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </label>
+          </div>
+          <div class="restaurant-info">
+            <h3 class="restaurant-name">Sushi Master</h3>
+            <span class="cuisine-type">Japanese, Sushi, Seafood</span>
+            <div class="restaurant-meta">
+              <div class="meta-item meta-rating">
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <span>4.8</span>
+              </div>
+              <div class="meta-item meta-time">
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.3L11 12.75V7h1.5v4.9l3.7 2.2-.7 1.2z"/></svg>
+                <span>35 mins</span>
+              </div>
+              <div class="meta-item meta-price">$30 for two</div>
+            </div>
+            <button class="btn btn-primary order-btn" type="button">Order Now</button>
+          </div>
+        </article>
+
+        <!-- Restaurant 11 -->
+        <article class="restaurant-card">
+          <div class="restaurant-img-wrapper">
+            <img class="restaurant-img" src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=500&q=80" alt="Tacos El Primo Mexican Plate" width="280" height="180">
+            <span class="discount-tag">30% OFF</span>
+            <input type="checkbox" id="wishlist-11" class="wishlist-toggle">
+            <label for="wishlist-11" class="wishlist-btn" aria-label="Add to wishlist">
+              <svg class="wishlist-icon" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </label>
+          </div>
+          <div class="restaurant-info">
+            <h3 class="restaurant-name">Tacos El Primo</h3>
+            <span class="cuisine-type">Mexican, Tacos, Wraps</span>
+            <div class="restaurant-meta">
+              <div class="meta-item meta-rating">
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <span>4.5</span>
+              </div>
+              <div class="meta-item meta-time">
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.3L11 12.75V7h1.5v4.9l3.7 2.2-.7 1.2z"/></svg>
+                <span>20 mins</span>
+              </div>
+              <div class="meta-item meta-price">$14 for two</div>
+            </div>
+            <button class="btn btn-primary order-btn" type="button">Order Now</button>
+          </div>
+        </article>
+
+        <!-- Restaurant 12 -->
+        <article class="restaurant-card">
+          <div class="restaurant-img-wrapper">
+            <img class="restaurant-img" src="https://images.unsplash.com/photo-1562376502-6f769499c886?auto=format&fit=crop&w=500&q=80" alt="Waffle Delight Waffles" width="280" height="180">
+            <span class="discount-tag">25% OFF</span>
+            <input type="checkbox" id="wishlist-12" class="wishlist-toggle">
+            <label for="wishlist-12" class="wishlist-btn" aria-label="Add to wishlist">
+              <svg class="wishlist-icon" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </label>
+          </div>
+          <div class="restaurant-info">
+            <h3 class="restaurant-name">Waffle Delight</h3>
+            <span class="cuisine-type">Waffles, Ice Cream, Desserts</span>
+            <div class="restaurant-meta">
+              <div class="meta-item meta-rating">
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <span>4.6</span>
+              </div>
+              <div class="meta-item meta-time">
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.3L11 12.75V7h1.5v4.9l3.7 2.2-.7 1.2z"/></svg>
+                <span>15 mins</span>
+              </div>
+              <div class="meta-item meta-price">$10 for two</div>
+            </div>
+            <button class="btn btn-primary order-btn" type="button">Order Now</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       OFFERS SECTION
+       ========================================================================== -->
+  <section class="offers-section" id="offers">
+    <div class="container">
+      <div class="offers-banner">
+        <div class="offers-content">
+          <span class="offers-badge">Limited Time Offer</span>
+          <h2 class="offers-title">Flat 50% OFF</h2>
+          <p class="offers-desc">Order your first meal today and get an instant discount. Free delivery on orders above $30.</p>
+          <div class="coupon-container">
+            <span class="coupon-code">FOOD50</span>
+            <button class="btn btn-primary" type="button">Order Now</button>
+          </div>
+        </div>
+        <!-- Absolute illustration dish -->
+        <img class="offers-banner-img" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=500&q=80" alt="Delicious Pizza Illustration" width="320" height="320">
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       WHY CHOOSE US
+       ========================================================================== -->
+  <section class="section-padding" id="why-choose-us">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Why <span>Choose Us</span></h2>
+        <p class="section-subtitle">We are dedicated to providing the best local food delivery experience possible.</p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">
+            <!-- Fast Delivery SVG Icon -->
+            <svg class="feature-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20.38 8.57l-1.23 1.85a8 8 0 0 1-.22 7.58H5.07A8 8 0 0 1 12 6a7.92 7.92 0 0 1 5.3 2.03l1.45-1.45A9.9 9.9 0 0 0 12 4a10 10 0 0 0-8 16h16a10 10 0 0 0 8-10c0-1.85-.5-3.57-1.38-5.14zM12 8a4 4 0 1 0 4 4 4 4 0 0 0-4-4zm0 6.5a2.5 2.5 0 1 1 2.5-2.5 2.5 2.5 0 0 1-2.5 2.5z"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Fast Delivery</h3>
+          <p class="feature-desc">Our dedicated drivers ensure your food arrives hot, fresh, and on time under 30 minutes.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">
+            <!-- Fresh Food SVG Icon (Leaf/Salad) -->
+            <svg class="feature-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17 8C8 10 5.9 16.17 6.5 20c3.83.6 10-1.5 12-10.5.5-2.25.5-4.5-1.5-1.5zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15.5c-2.3 0-4.14-1.84-4.14-4.14S10.7 9.22 13 9.22s4.14 1.84 4.14 4.14S15.3 17.5 13 17.5z"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Fresh Food</h3>
+          <p class="feature-desc">We collaborate only with top-tier restaurants that guarantee fresh ingredients and premium cooking hygiene.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">
+            <!-- Live Tracking SVG Icon -->
+            <svg class="feature-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Live Tracking</h3>
+          <p class="feature-desc">Track your food order in real-time from the kitchen preparation table right to your door layout.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">
+            <!-- 24/7 Support SVG Icon -->
+            <svg class="feature-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1.02 1.02 0 0 0-1.02.24l-2.2 2.2a15.045 15.045 0 0 1-6.59-6.59l2.2-2.2c.28-.28.36-.67.25-1.02A11.36 11.36 0 0 1 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1zM19 12h2c0-4.97-4.03-9-9-9v2c3.87 0 7 3.13 7 7zm-4 0h2c0-2.76-2.24-5-5-5v2c1.66 0 3 1.34 3 3z"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">24/7 Support</h3>
+          <p class="feature-desc">Have a question? Our friendly customer support team is available round-the-clock to assist you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       CUSTOMER REVIEWS
+       ========================================================================== -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">What Our <span>Customers Say</span></h2>
+        <p class="section-subtitle">Read verified testimonials from hungry foodies who ordered with us.</p>
+      </div>
+
+      <div class="reviews-grid">
+        <!-- Review 1 -->
+        <div class="review-card">
+          <div class="reviewer-profile">
+            <img class="reviewer-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Sarah M. Profile Avatar" width="50" height="50">
+            <div>
+              <h3 class="reviewer-name">Sarah Jenkins</h3>
+              <div class="review-stars">
+                <!-- Stars -->
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              </div>
+            </div>
+          </div>
+          <p class="review-text">"FoodExpress is a lifesaver. My order from Pizza Express arrived in just 22 minutes! The food was steaming hot and delicious. Highly recommend!"</p>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="review-card">
+          <div class="reviewer-profile">
+            <img class="reviewer-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Alex K. Profile Avatar" width="50" height="50">
+            <div>
+              <h3 class="reviewer-name">Alex Kincaid</h3>
+              <div class="review-stars">
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              </div>
+            </div>
+          </div>
+          <p class="review-text">"The app is super simple to use, and I love the live tracking. collab with local restaurants makes the choices endless. 5 stars easily."</p>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="review-card">
+          <div class="reviewer-profile">
+            <img class="reviewer-img" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" alt="Emily R. Profile Avatar" width="50" height="50">
+            <div>
+              <h3 class="reviewer-name">Emily Rodriguez</h3>
+              <div class="review-stars">
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              </div>
+            </div>
+          </div>
+          <p class="review-text">"Customer support helped me change my delivery address mid-transit within minutes. Extremely professional service. I order from here daily."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       DOWNLOAD APP SECTION
+       ========================================================================== -->
+  <section class="download-section">
+    <div class="container download-grid">
+      <!-- Phone Mockup -->
+      <div class="phone-mockup-container">
+        <div class="phone-mockup">
+          <div class="phone-speaker"></div>
+          <div class="phone-screen">
+            <div class="phone-header">
+              <span>FoodExpress</span>
+              <span>12:30 PM</span>
+            </div>
+            <div class="phone-promo">
+              Get 50% OFF<br>Use Code: FOOD50
+            </div>
+            <div class="phone-search">
+              <span>Search food items...</span>
+            </div>
+            <div class="phone-grid">
+              <div class="phone-grid-item">
+                <img class="phone-grid-img" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=100&q=80" alt="Pizza" width="40" height="40">
+                <span>Pizza</span>
+              </div>
+              <div class="phone-grid-item">
+                <img class="phone-grid-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=100&q=80" alt="Burger" width="40" height="40">
+                <span>Burger</span>
+              </div>
+              <div class="phone-grid-item">
+                <img class="phone-grid-img" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=100&q=80" alt="Biryani" width="40" height="40">
+                <span>Biryani</span>
+              </div>
+            </div>
+            <div class="phone-card">
+              <strong>Order Live Tracking</strong>
+              <p style="color: #666; font-size: 0.65rem; margin-block-start: 4px;">Driver heading towards your location</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right CTAs -->
+      <div class="download-content">
+        <h2 class="download-title">Download Our <span>Mobile App</span></h2>
+        <p class="download-desc">Get the ultimate convenience in your pocket. Order in one-tap, track drivers live, and access exclusive daily promo vouchers.</p>
+        
+        <div class="download-store-buttons">
+          <!-- Google Play -->
+          <a href="#" class="store-btn">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5.25 3.03a1.5 1.5 0 0 0-.3 1v15.94a1.5 1.5 0 0 0 .3 1l8.52-8.52-8.52-8.42zM14.65 12l3.41-3.41-4.04-2.33L11.5 8.78 14.65 12zm4.78.67l-3.32-1.92-2.14 2.14 2.14 2.14 3.32-1.92a1.5 1.5 0 0 0 0-2.44zM11.5 15.22l2.52 2.52 4.04-2.33-3.41-3.41-3.15 3.22z"/>
+            </svg>
+            <div class="store-text">
+              <span class="store-sub">GET IT ON</span>
+              <span class="store-main">Google Play</span>
+            </div>
+          </a>
+
+          <!-- App Store -->
+          <a href="#" class="store-btn">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.21.67-2.93 1.49-.62.69-1.16 1.84-1.01 2.96 1.12.09 2.27-.56 2.95-1.39z"/>
+            </svg>
+            <div class="store-text">
+              <span class="store-sub">Download on the</span>
+              <span class="store-main">App Store</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="qr-code-box">
+          <div class="qr-placeholder">
+            <div class="qr-dot-top-left"></div>
+            <div class="qr-dot"></div>
+            <div class="qr-dot"></div>
+            <div class="qr-dot"></div>
+            <div class="qr-dot"></div>
+            <div class="qr-dot"></div>
+            <div class="qr-dot"></div>
+            <div class="qr-dot"></div>
+          </div>
+          <div class="qr-text">
+            <span>Scan QR Code</span>
+            Scan with your camera to download immediately.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       CONTACT SECTION
+       ========================================================================== -->
+  <section class="section-padding" id="contact">
+    <div class="container contact-grid">
+      <!-- Contact Form -->
+      <div class="contact-card">
+        <form class="contact-form" action="#" method="POST" autocomplete="on">
+          <h2 class="details-title" style="margin-block-end: 0.5rem;">Send Us A <span>Message</span></h2>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="full-name" class="form-label">Full Name</label>
+              <input type="text" id="full-name" name="name" class="form-input" placeholder="e.g. John Doe" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label for="email" class="form-label">Email Address</label>
+              <input type="email" id="email" name="email" class="form-input" placeholder="e.g. john@example.com" required autocomplete="email">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone" class="form-label">Phone Number</label>
+            <!-- Single-field phone number with numeric inputmode for easy mobile autofill -->
+            <input type="tel" id="phone" name="phone" class="form-input" placeholder="e.g. +1 234 567 890" inputmode="tel" required autocomplete="tel">
+          </div>
+
+          <div class="form-group">
+            <label for="message" class="form-label">Message</label>
+            <textarea id="message" name="message" class="form-input form-textarea" placeholder="How can we help you?" required maxlength="500"></textarea>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Submit Message</button>
+        </form>
+      </div>
+
+      <!-- Contact Details -->
+      <div class="contact-details">
+        <div class="details-header">
+          <h2 class="details-title">Get In <span>Touch</span></h2>
+          <p class="details-desc">We are always ready to assist you. Reach out via email, phone, or stop by our office locations.</p>
+        </div>
+
+        <div class="info-list">
+          <!-- Item 1 -->
+          <div class="info-item">
+            <div class="info-icon-wrapper">
+              <!-- Location Icon -->
+              <svg class="info-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <div class="info-text">
+              <span class="info-label">Address</span>
+              <span class="info-value">123 Food Street, Manhattan, New York, NY 10001</span>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="info-item">
+            <div class="info-icon-wrapper">
+              <!-- Phone Icon -->
+              <svg class="info-icon" viewBox="0 0 24 24"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1.02 1.02 0 0 0-1.02.24l-2.2 2.2a15.045 15.045 0 0 1-6.59-6.59l2.2-2.2c.28-.28.36-.67.25-1.02A11.36 11.36 0 0 1 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg>
+            </div>
+            <div class="info-text">
+              <span class="info-label">Phone</span>
+              <span class="info-value">+1 (800) EXPRESS-FOOD</span>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="info-item">
+            <div class="info-icon-wrapper">
+              <!-- Envelope Icon -->
+              <svg class="info-icon" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </div>
+            <div class="info-text">
+              <span class="info-label">Email</span>
+              <span class="info-value">support@foodexpress.com</span>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="info-item">
+            <div class="info-icon-wrapper">
+              <!-- Clock Icon -->
+              <svg class="info-icon" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.3L11 12.75V7h1.5v4.9l3.7 2.2-.7 1.2z"/></svg>
+            </div>
+            <div class="info-text">
+              <span class="info-label">Working Hours</span>
+              <span class="info-value">Mon - Sun: 09:00 AM - 11:59 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1 -->
+        <div class="footer-column footer-brand">
+          <a href="#" class="footer-logo"><span>Food</span>Express</a>
+          <p class="footer-desc">FoodExpress is the fastest premium online food delivery service, bringing the best local restaurants direct to your door.</p>
+          <div class="social-links">
+            <a href="#" class="social-icon-btn" aria-label="Facebook">
+              <svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2m13 2h-2.5A3.5 3.5 0 0 0 12 8.5V11h-2v3h2v7h3v-7h3v-3h-3V9a1 1 0 0 1 1-1h2V5z"/></svg>
+            </a>
+            <a href="#" class="social-icon-btn" aria-label="Twitter">
+              <svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2m12.42 5.07c-.42.2-.86.32-1.32.38.48-.28.84-.73 1.01-1.27-.45.27-.95.46-1.48.57-.42-.45-1.03-.73-1.7-.73-1.29 0-2.33 1.04-2.33 2.33 0 .18.02.36.06.53-1.94-.1-3.66-1.03-4.81-2.44-.2.35-.32.76-.32 1.18 0 .81.41 1.52 1.04 1.94-.38-.01-.74-.12-1.05-.29v.03c0 1.13.8 2.07 1.87 2.29-.2.05-.4.08-.62.08-.15 0-.3-.01-.45-.04.3.93 1.16 1.6 2.18 1.62-.8.62-1.8 1-2.88 1-.19 0-.37-.01-.56-.03 1.04.67 2.28 1.06 3.61 1.06 4.33 0 6.7-3.59 6.7-6.7 0-.1 0-.2 0-.3.46-.33.86-.74 1.18-1.21z"/></svg>
+            </a>
+            <a href="#" class="social-icon-btn" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.22.41a4.87 4.87 0 0 1 1.8 1.18 4.87 4.87 0 0 1 1.18 1.8c.17.43.36 1.05.41 2.22.06 1.27.07 1.64.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.22a4.87 4.87 0 0 1-1.18 1.8 4.87 4.87 0 0 1-1.18 1.18c-.43.17-1.05.36-2.22.41-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.22-.41a4.87 4.87 0 0 1-1.8-1.18 4.87 4.87 0 0 1-1.18-1.8c-.17-.43-.36-1.05-.41-2.22-.06-1.27-.07-1.64-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.22a4.87 4.87 0 0 1 1.18-1.8 4.87 4.87 0 0 1 1.8-1.18c.43-.17 1.05-.36 2.22-.41 1.27-.06 1.64-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07c-1.28.06-2.16.26-2.92.56a7.03 7.03 0 0 0-2.54 1.66A7.03 7.03 0 0 0 .56 4.83C.26 5.59.06 6.47.01 7.75.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.28.26 2.16.56 2.92a7.03 7.03 0 0 0 1.66 2.54 7.03 7.03 0 0 0 2.54 1.66c.76.3 1.64.5 2.92.56 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c1.28-.06 2.16-.26 2.92-.56a7.03 7.03 0 0 0 2.54-1.66 7.03 7.03 0 0 0 1.66-2.54c.3-.76.5-1.64.5-2.92.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.26-2.16-.56-2.92a7.03 7.03 0 0 0-1.66-2.54 7.03 7.03 0 0 0-2.54-1.66c-.76-.3-1.64-.5-2.92-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2 -->
+        <div class="footer-column">
+          <h3 class="footer-title">Company</h3>
+          <nav class="footer-links" aria-label="Company Links">
+            <a href="#why-choose-us" class="footer-link">About Us</a>
+            <a href="#" class="footer-link">Careers</a>
+            <a href="#" class="footer-link">Blog</a>
+            <a href="#" class="footer-link">Partners</a>
+          </nav>
+        </div>
+
+        <!-- Col 3 -->
+        <div class="footer-column">
+          <h3 class="footer-title">Popular Cities</h3>
+          <nav class="footer-links" aria-label="Popular Cities Links">
+            <a href="#" class="footer-link">New York</a>
+            <a href="#" class="footer-link">London</a>
+            <a href="#" class="footer-link">Mumbai</a>
+            <a href="#" class="footer-link">Sydney</a>
+          </nav>
+        </div>
+
+        <!-- Col 4 -->
+        <div class="footer-column">
+          <h3 class="footer-title">Help & Legal</h3>
+          <nav class="footer-links" aria-label="Help Links">
+            <a href="#contact" class="footer-link">Help Center</a>
+            <a href="#" class="footer-link">Privacy Policy</a>
+            <a href="#" class="footer-link">Terms & Conditions</a>
+            <a href="#" class="footer-link">Refund Policy</a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Copyright bottom line -->
+      <div class="footer-bottom">
+        <span>&copy; 2026 FoodExpress. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="#" class="footer-bottom-link">Privacy</a>
+          <a href="#" class="footer-bottom-link">Terms</a>
+          <a href="#" class="footer-bottom-link">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
